@@ -18,6 +18,7 @@ const allowedOrigins = [
     frontendOrigin
 ].filter((origin, index, origins) => origin && origins.indexOf(origin) === index)
 
+
 app.use(cors({
     origin: allowedOrigins
 }))
