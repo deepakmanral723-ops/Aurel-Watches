@@ -13,7 +13,7 @@ const key = process.env.JWT_SECRET || "local-development-secret"
 
 const app = express()
 app.use(cors({
-    origin: process.env.FRONTEND_URL || "*"
+    origin: process.env.FRONTEND_URL
 }))
 app.use(express.json())
 app.use("/uploads", express.static(path.join(__dirname, "../frontend/public/uploads")))
