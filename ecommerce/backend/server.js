@@ -12,8 +12,14 @@ const key = process.env.JWT_SECRET || "local-development-secret"
 
 
 const app = express()
+const frontendOrigin = process.env.FRONTEND_URL?.replace(/\/+$/, "")
+const allowedOrigins = [
+    "https://aurel-watches-vert.vercel.app",
+    frontendOrigin
+].filter((origin, index, origins) => origin && origins.indexOf(origin) === index)
+
 app.use(cors({
-    origin: process.env.FRONTEND_URL?.replace(/\/+$/, "")
+    origin: allowedOrigins
 }))
 app.use(express.json())
 app.use("/uploads", express.static(path.join(__dirname, "../frontend/public/uploads")))
