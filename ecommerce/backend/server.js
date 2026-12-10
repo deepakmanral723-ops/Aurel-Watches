@@ -23,7 +23,7 @@ app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running on port ${PORT}`)
 })
 
-mongoose.connect(process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/Onlinestore")
+mongoose.connect(process.env.MONGODB_URI)
     .then(() => console.log("database connected"))
     .catch((err) => console.log(err))
 
