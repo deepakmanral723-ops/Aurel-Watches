@@ -19,13 +19,25 @@ app.use(express.json())
 app.use("/uploads", express.static(path.join(__dirname, "../frontend/public/uploads")))
 
 const PORT = process.env.PORT || 9000
-app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server running on port ${PORT}`)
-})
 
-mongoose.connect(process.env.MONGODB_URI)
-    .then(() => console.log("database connected"))
-    .catch((err) => console.log(err))
+async function startServer() {
+    const mongoUri = process.env.MONGODB_URI
+    if (!mongoUri) {
+        throw new Error("Missing required environment variable: MONGODB_URI")
+    }
+
+    await mongoose.connect(mongoUri)
+    console.log("database connected")
+
+    app.listen(PORT, "0.0.0.0", () => {
+        console.log(`Server running on port ${PORT}`)
+    })
+}
+
+startServer().catch((err) => {
+    console.error("Failed to start server:", err)
+    process.exit(1)
+})
 
 
 
