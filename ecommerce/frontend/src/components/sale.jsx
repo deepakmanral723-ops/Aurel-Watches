@@ -43,7 +43,10 @@ export const Sale = () => {
     const Placeorder = async () => {
         if (!firstName || !lastname || !email || !phone || !street ||
             !city || !state || !code || !country || !payment) {
-            alert("Please fill all checkout fields.")
+            Swal.fire({
+                title: "Please fill all checkout fields.",
+                icon: "warning"
+            })
             return false
         }
 
@@ -84,7 +87,10 @@ export const Sale = () => {
                 return true
             }
             else {
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "error"
+                })
             }
         }
         return false
@@ -101,7 +107,10 @@ export const Sale = () => {
                 setinfo(res.data)
             }
             else {
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "error"
+                })
             }
         }
 
@@ -118,7 +127,10 @@ export const Sale = () => {
 
             }
             else {
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "error"
+                })
             }
         }
     }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
+import Swal from "sweetalert2"
 
 export const Brandproducts = () => {
     const [searchParams] = useSearchParams()
@@ -15,7 +16,10 @@ export const Brandproducts = () => {
                 if (result.statuscode !== 1) throw new Error(result.msg)
                 setProducts(result.data)
             } catch (error) {
-                alert(error.message || "Could not load products.")
+                Swal.fire({
+                    title: error.message || "Could not load products.",
+                    icon: "error"
+                })
             }
         }
 

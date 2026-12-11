@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Context } from "./context";
+import Swal from "sweetalert2"
 
 export const Buynow = () => {
 
@@ -25,7 +26,10 @@ export const Buynow = () => {
                 setpurchase(res.data)
             }
             else {
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "error"
+                })
             }
         }
     }
@@ -64,12 +68,18 @@ export const Buynow = () => {
 
             }
             else if (res.statuscode === 2) {
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "warning"
+                })
                 navigate("/checkout")
             }
 
             else {
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "error"
+                })
             }
         }
 
@@ -95,7 +105,10 @@ export const Buynow = () => {
                 navigate("/wish")
             }
             else {
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "error"
+                })
             }
         }
 

@@ -58,7 +58,10 @@ export const Login = () => {
 
             }
             else {
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "error"
+                })
             }
         }
 

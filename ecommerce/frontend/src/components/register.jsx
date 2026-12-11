@@ -1,6 +1,7 @@
 import { useState } from "react"
 import "./style.css"
 import { API_URL } from "../config"
+import Swal from "sweetalert2"
 
 export const Register = () => {
 
@@ -30,13 +31,22 @@ export const Register = () => {
                 // setlastname(" ")
                 // setemail(" ")
                 // setpassword("")
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "success"
+                })
             }
             else if (res.statuscode === 2) {
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "warning"
+                })
             }
             else {
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "error"
+                })
             }
         }
 

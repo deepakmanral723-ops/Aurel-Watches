@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
+import Swal from "sweetalert2"
 
 const Related = () => {
 
@@ -19,7 +20,10 @@ const Related = () => {
                 setbrand(res.data)
             }
             else {
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "error"
+                })
             }
         }
     }

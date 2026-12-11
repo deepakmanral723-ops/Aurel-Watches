@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState } from "react"
 import { Context } from "./context"
 import { useNavigate } from "react-router-dom"
+import Swal from "sweetalert2"
 
 export const Cart = () => {
 
@@ -21,7 +22,10 @@ export const Cart = () => {
 
             }
             else {
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "error"
+                })
             }
         }
 
@@ -41,7 +45,10 @@ export const Cart = () => {
                 checkout()
             }
             else {
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "error"
+                })
             }
         }
     }
@@ -67,7 +74,10 @@ export const Cart = () => {
             return true
             
         }
-        alert(res.msg)
+        Swal.fire({
+            title: res.msg,
+            icon: "error"
+        })
         return false
     }
 

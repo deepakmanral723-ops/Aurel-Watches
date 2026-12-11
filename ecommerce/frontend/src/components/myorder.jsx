@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState } from "react"
 import "./style.css"
 import { Context } from "./context"
+import Swal from "sweetalert2"
 
 export const Orderdetail = () => {
     const { userid } = useContext(Context)
@@ -19,7 +20,10 @@ export const Orderdetail = () => {
                 setorder(res.data)
                 setamount(res.data.reduce((total, item) => total + Number(item.Total), 0))
             } else {
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "error"
+                })
             }
         }
     }

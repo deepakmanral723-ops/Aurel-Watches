@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { API_URL } from "../config"
+import Swal from "sweetalert2"
 
 export const Category = () => {
 
@@ -23,10 +24,16 @@ export const Category = () => {
         if (result) {
             const res = await result.json()
             if (res.statuscode === 1) {
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "success"
+                })
             }
             else {
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "error"
+                })
             }
         }
     }
@@ -48,7 +55,10 @@ export const Category = () => {
                 setcdata(res.data)
             }
             else {
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "error"
+                })
             }
         }
     }
@@ -65,10 +75,16 @@ export const Category = () => {
         if (result) {
             const res = await result.json()
             if (res.statuscode === 1) {
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "success"
+                })
             }
             else {
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "error"
+                })
             }
         }
 

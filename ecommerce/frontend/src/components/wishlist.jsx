@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState } from "react"
 import { Context } from "./context"
 import { useNavigate } from "react-router-dom"
+import Swal from "sweetalert2"
 
 export const Wishlist = () => {
 
@@ -19,7 +20,10 @@ export const Wishlist = () => {
                 setwishl(res.data)
             }
             else {
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "error"
+                })
             }
         }
     }
@@ -37,7 +41,10 @@ export const Wishlist = () => {
             show()
         }
         else {
-            alert(res.msg)
+            Swal.fire({
+                title: res.msg,
+                icon: "error"
+            })
         }
     }
 
@@ -64,7 +71,10 @@ export const Wishlist = () => {
             }
 
             else {
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "error"
+                })
             }
         }
 

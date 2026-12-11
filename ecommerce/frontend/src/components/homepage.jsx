@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 const heroImage = "/assets/aurel-hero.png"
 import { API_URL } from "../config"
+import Swal from "sweetalert2"
 
 const Home = () => {
 
@@ -20,7 +21,10 @@ const Home = () => {
 
             }
             else {
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "error"
+                })
             }
         }
     }
@@ -39,7 +43,10 @@ const Home = () => {
                 setproducts(res.data)
             }
             else {
-                alert(res.msg)
+                Swal.fire({
+                    title: res.msg,
+                    icon: "error"
+                })
             }
         }
     }
