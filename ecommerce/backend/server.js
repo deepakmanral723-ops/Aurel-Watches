@@ -130,7 +130,6 @@ app.post("/api/login", upload.none(), async (req, res) => {
 
     const result = await Registermodel.findOne({ Email: req.body.email })
 
-
     if (result) {
         const cpass = bcrypt.compareSync(req.body.password, result.Password)
         if (cpass === true) {
