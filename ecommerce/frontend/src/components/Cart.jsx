@@ -2,6 +2,7 @@ import { useContext, useEffect, useState } from "react"
 import { Context } from "./context"
 import { useNavigate } from "react-router-dom"
 import Swal from "sweetalert2"
+import { imageUrl } from "../config"
 
 export const Cart = () => {
 
@@ -108,7 +109,7 @@ export const Cart = () => {
                         detail.map((a, index) =>
                             <article className="checkout-product" key={a._id}>
                                 <div className="checkout-product-image">
-                                    <img src={`/uploads/${a.Pimg}`} alt="Minimal men's watch" />
+                                    <img src={imageUrl(a.Pimg)} alt="Minimal men's watch" />
                                 </div>
                                 <div className="checkout-product-info">
                                     <p className="checkout-product-brand">AUREL ESSENTIAL</p>

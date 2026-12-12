@@ -2,6 +2,7 @@ import { useContext, useEffect, useState } from "react"
 import "./style.css"
 import { Context } from "./context"
 import Swal from "sweetalert2"
+import { imageUrl } from "../config"
 
 export const Orderdetail = () => {
     const { userid } = useContext(Context)
@@ -63,7 +64,7 @@ export const Orderdetail = () => {
                                 {currentOrder.Order.map((item, index) => (
                                     <article className="order-item" key={index}>
                                         <div className="order-item-image">
-                                            <img src={`/uploads/${item.Img}`} alt={item.ProductName} />
+                                            <img src={imageUrl(item.Img)} alt={item.ProductName} />
                                         </div>
                                         <div className="order-item-info">
                                             <h3>{item.ProductName}</h3>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
 import Swal from "sweetalert2"
+import { imageUrl } from "../config"
 
 const Related = () => {
 
@@ -56,7 +57,7 @@ const Related = () => {
                         brand.map((a) =>
                             <Link to={`/brandproducts?bid=${a._id}`} key={a._id}>
                                 <article className="related-card" key={a._id}>
-                                    <img src={`/uploads/${a.Bimg}`} />
+                                    <img src={imageUrl(a.Bimg)} />
                                     <div className="related-card-copy">
                                         <h2>{a.Brand}</h2>
                                     </div>

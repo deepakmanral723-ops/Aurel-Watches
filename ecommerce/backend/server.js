@@ -4,6 +4,7 @@ const mongoose = require("mongoose")
 const cors = require("cors")
 const express = require("express")
 const multer = require("multer")
+const { v2: cloudinary } = require("cloudinary")
 const path = require("path")
 const bcrypt = require("bcrypt")
 const jwt = require("jsonwebtoken")
@@ -23,7 +24,14 @@ app.use(cors({
     origin: allowedOrigins
 }))
 app.use(express.json())
+// Keep local legacy images available while new uploads go to Cloudinary.
 app.use("/uploads", express.static(path.join(__dirname, "../frontend/public/uploads")))
+
+cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET
+})
 
 const PORT = process.env.PORT || 9000
 
@@ -48,17 +56,26 @@ startServer().catch((err) => {
 
 
 
-var pic;
-const gallery = multer.diskStorage({
-    destination: (req, file, cb) => {
-        cb(null, path.join(__dirname, "../frontend/public/uploads"))
-    },
-    filename: (req, file, cb) => {
-        pic = Date.now() + "-" + file.originalname,
-            cb(null, pic)
+const upload = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 10 * 1024 * 1024 },
+    fileFilter: (req, file, cb) => {
+        if (file.mimetype.startsWith("image/")) return cb(null, true)
+        cb(new Error("Only image files are allowed"))
     }
 })
-const upload = multer({ storage: gallery })
+
+function uploadImage(file, folder) {
+    if (!file) return Promise.reject(new Error("Image file is required"))
+
+    return new Promise((resolve, reject) => {
+        const stream = cloudinary.uploader.upload_stream(
+            { folder, resource_type: "image" },
+            (error, result) => error ? reject(error) : resolve(result.secure_url)
+        )
+        stream.end(file.buffer)
+    })
+}
 
 
 
@@ -141,18 +158,13 @@ const Categorys = mongoose.Schema({
 const Catmodel = mongoose.model("Category", Categorys, "Category")
 
 app.post("/api/category", upload.single("pic"), async (req, res) => {
-    const result = await Catmodel({
-        Category: req.body.category,
-        Catimg: pic
-    })
-    if (result) {
-        const response = await result.save()
-        if (response) {
-            res.send({ statuscode: 1, msg: "category post" })
-        }
-        else {
-            res.send({ statuscode: 0, msg: "post error" })
-        }
+    try {
+        const imageUrl = await uploadImage(req.file, "aurel-watches/categories")
+        await Catmodel.create({ Category: req.body.category, Catimg: imageUrl })
+        res.send({ statuscode: 1, msg: "category post" })
+    } catch (error) {
+        console.error("Category upload failed:", error)
+        res.status(500).send({ statuscode: 0, msg: "category upload error" })
     }
 })
 
@@ -173,21 +185,13 @@ const Brands = mongoose.Schema({
 })
 const Brandmodel = mongoose.model("Brand", Brands, "Brand")
 app.post("/api/brand", upload.single("pic"), async (req, res) => {
-
-    const result = await Brandmodel({
-        Category: req.body.category,
-        Brand: req.body.brand,
-        Bimg: pic
-
-    })
-    if (result) {
-        const response = await result.save()
-        if (response) {
-            res.send({ statuscode: 1, msg: "brand post" })
-        }
-        else {
-            res.send({ statuscode: 0, msg: "error in brand" })
-        }
+    try {
+        const imageUrl = await uploadImage(req.file, "aurel-watches/brands")
+        await Brandmodel.create({ Category: req.body.category, Brand: req.body.brand, Bimg: imageUrl })
+        res.send({ statuscode: 1, msg: "brand post" })
+    } catch (error) {
+        console.error("Brand upload failed:", error)
+        res.status(500).send({ statuscode: 0, msg: "brand upload error" })
     }
 })
 app.get("/api/getbrand/:id", async (req, res) => {
@@ -213,22 +217,20 @@ const Products = mongoose.Schema({
 
 const Productmodel = mongoose.model("Product", Products, "Product")
 app.post("/api/addproduct", upload.single("pic"), async (req, res) => {
-    const result = await Productmodel({
-        Name: req.body.name,
-        Category: req.body.cat,
-        Brand: req.body.brand,
-        Productimg: pic,
-        Price: req.body.price,
-        Saleprice: req.body.saleprice
-    })
-    if (result) {
-        const response = await result.save()
-        if (response) {
-            res.send({ statuscode: 1, msg: "products post success" })
-        }
-        else {
-            res.send({ statuscode: 0, msg: "error in products " })
-        }
+    try {
+        const imageUrl = await uploadImage(req.file, "aurel-watches/products")
+        await Productmodel.create({
+            Name: req.body.name,
+            Category: req.body.cat,
+            Brand: req.body.brand,
+            Productimg: imageUrl,
+            Price: req.body.price,
+            Saleprice: req.body.saleprice
+        })
+        res.send({ statuscode: 1, msg: "products post success" })
+    } catch (error) {
+        console.error("Product upload failed:", error)
+        res.status(500).send({ statuscode: 0, msg: "product upload error" })
     }
 })
 app.get("/api/getproduct", async (req, res) => {
@@ -457,7 +459,7 @@ app.get("/api/orderlist", async (req, res) => {
     }
 
 })
-app.get("/api/myorder/:id", upload.single("pic"), async (req, res) => {
+app.get("/api/myorder/:id", async (req, res) => {
     const result = await Salemodel.find({ Userid: req.params.id })
     if (result) {
         res.send({ statuscode: 1, data: result, msg: "your order" })

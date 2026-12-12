@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 const heroImage = "/assets/aurel-hero.png"
 import { API_URL } from "../config"
+import { imageUrl } from "../config"
 import Swal from "sweetalert2"
 
 const Home = () => {
@@ -96,7 +97,7 @@ const Home = () => {
                         {
                             data.map((a) =>
                                 <Link to={`/related?cid=${a._id}`} className="category-card" key={a._id} >
-                                    <img src={`/uploads/${a.Catimg}`} alt={a.Category} />
+                                    <img src={imageUrl(a.Catimg)} alt={a.Category} />
                                     <p>{a.Category}</p>
                                 </Link>
                             )
@@ -120,7 +121,7 @@ const Home = () => {
                                 <Link to={`/buynow?sale=${item._id}`} key={item._id}>
                                     <article className="all-product-card" key={item._id}>
                                         <div className="all-product-image">
-                                            <img src={`/uploads/${item.Productimg}`} alt={item.Name} loading="lazy" />
+                                            <img src={imageUrl(item.Productimg)} alt={item.Name} loading="lazy" />
                                             <button  type="button" className="all-product-cart" aria-label="Add to cart" title="Add to cart">
                                                 <svg viewBox="0 0 24 24" aria-hidden="true">
                                                     <circle cx="9" cy="20" r="1.5" />

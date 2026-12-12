@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
 import Swal from "sweetalert2"
+import { imageUrl } from "../config"
 
 export const Brandproducts = () => {
     const [searchParams] = useSearchParams()
@@ -47,7 +48,7 @@ export const Brandproducts = () => {
                                     <article className="brand-product-card" key={product._id}>
                                         <div className="brand-product-image">
                                             <img
-                                                src={`/uploads/${product.Productimg}`}
+                                                src={imageUrl(product.Productimg)}
                                                 alt={product.Name}
                                                 loading="lazy"
                                             />

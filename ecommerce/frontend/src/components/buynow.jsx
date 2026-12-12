@@ -2,6 +2,7 @@ import { useContext, useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Context } from "./context";
 import Swal from "sweetalert2"
+import { imageUrl } from "../config"
 
 export const Buynow = () => {
 
@@ -130,7 +131,7 @@ export const Buynow = () => {
                         <section className="buy-now-product" aria-labelledby="buy-now-title">
                             <div className="product-image">
                                 <img
-                                    src={`/uploads/${a.Productimg}`}
+                                    src={imageUrl(a.Productimg)}
                                 />
                             </div>
 

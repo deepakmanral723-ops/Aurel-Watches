@@ -3,6 +3,7 @@ import "./style.css"
 import { Context } from "./context"
 import { useLocation } from "react-router-dom"
 import Swal from "sweetalert2"
+import { imageUrl } from "../config"
 
 
 export const Sale = () => {
@@ -230,7 +231,7 @@ export const Sale = () => {
                         info.map((a) =>
                             <article className="sale-order-product" key={a._id}>
                                 <div className="sale-order-image">
-                                    <img src={`/uploads/${a.Pimg}`} alt="Classic steel watch" />
+                                    <img src={imageUrl(a.Pimg)} alt="Classic steel watch" />
                                 </div>
                                 <div className="sale-order-product-info">
                                     <p className="sale-product-label">{a.Pname}</p>
